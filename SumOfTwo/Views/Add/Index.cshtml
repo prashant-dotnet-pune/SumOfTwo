@@ -1,0 +1,30 @@
+﻿@model SumOfTwo.Models.AddModel
+
+@{
+    ViewData["Title"] = "Addition: ";
+}
+
+<h2>Add Two Numbers</h2>
+
+<form asp-action="Index" method="post">
+    <div>
+        <label for="first">First Number:</label>
+        <input asp-for="first" class="form-control" />
+    </div>
+    <br />
+    <div>
+        <label for="second">Second Number:</label>
+        <input asp-for="second" class="form-control" />
+    </div>
+    <br />
+    <div>
+        <button type="submit" class="btn btn-primary">Calculate</button>
+    </div>
+</form>
+
+@if (Model != null && Model.result != 0)
+{
+    <div class="mt-3">
+        <h3>Result: @Model.result</h3>
+    </div>
+}
